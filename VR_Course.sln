@@ -1,7 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oculus.AvatarSDK2.Samples", "Oculus.AvatarSDK2.Samples.csproj", "{F953A46B-E823-7B14-23AE-995CB3811A0C}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{EE1B014B-6101-B465-DF31-18CA38C0157B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oculus.AvatarSDK2.Samples.Editor", "Oculus.AvatarSDK2.Samples.Editor.csproj", "{3B47F16F-C3B0-82DD-350D-D549501ACCE3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,10 +13,18 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F953A46B-E823-7B14-23AE-995CB3811A0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F953A46B-E823-7B14-23AE-995CB3811A0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F953A46B-E823-7B14-23AE-995CB3811A0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F953A46B-E823-7B14-23AE-995CB3811A0C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{EE1B014B-6101-B465-DF31-18CA38C0157B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{EE1B014B-6101-B465-DF31-18CA38C0157B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EE1B014B-6101-B465-DF31-18CA38C0157B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EE1B014B-6101-B465-DF31-18CA38C0157B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B47F16F-C3B0-82DD-350D-D549501ACCE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B47F16F-C3B0-82DD-350D-D549501ACCE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B47F16F-C3B0-82DD-350D-D549501ACCE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B47F16F-C3B0-82DD-350D-D549501ACCE3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
