@@ -7,6 +7,23 @@ TagManager:
   - Ground
   - Stairs
   - Cylinder
+  - QDSUIDestructiveButton
+  - QDSUISharedThemeColor
+  - QDSUIBackplateGradient
+  - QDSUIToggleBorderlessButton
+  - QDSUIPrimaryButton
+  - QDSUIAccentColor
+  - QDSUITextInvertedColor
+  - QDSUITextSecondaryInvertedColor
+  - QDSUITooltip
+  - QDSUIToggleButton
+  - QDSUITextSecondaryColor
+  - QDSUIIcon
+  - QDSUISection
+  - QDSUISecondaryButton
+  - QDSUIBorderlessButton
+  - QDSUITextInputField
+  - Bowling Alley
   layers:
   - Default
   - TransparentFX
