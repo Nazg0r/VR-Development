@@ -72,6 +72,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
     <Compile Include="Assets\Scripts\lab4\Tools\MenuPresseHandler.cs" />
+    <Compile Include="Assets\Scripts\lab4\Models\Quiz.cs" />
     <Compile Include="Assets\Scripts\lab4\Tools\SaveSystem.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scripts\lab4\Tools\TeamCreationFormHandler.cs" />
@@ -98,15 +99,16 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
+    <Compile Include="Assets\Scripts\lab5\UnityClient.cs" />
     <Compile Include="Assets\Scripts\lab4\Bowling\BallHintsController.cs" />
     <Compile Include="Assets\Scripts\lab4\Bowling\BowlingManager.cs" />
     <Compile Include="Assets\SazenGames\Skeleton\Scripts\AnimationReplayer.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Scripts\lab4\Models\QuizPage.cs" />
     <Compile Include="Assets\Scripts\lab4\Models\TeamSaveDate.cs" />
     <Compile Include="Assets\Scripts\lab4\Tools\EnableNotifier.cs" />
     <Compile Include="Assets\Scripts\lab4\Managers\RatingBoradManager.cs" />
-    <Compile Include="Assets\Scripts\lab4\Models\TeamInfo.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\Scripts\lab4\Bowling\Pin.cs" />
@@ -119,6 +121,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scripts\lab4\Managers\MenuManager.cs" />
     <Compile Include="Assets\Scripts\lab2\SkeletonMovementController.cs" />
+    <Compile Include="Assets\Scripts\lab4\Models\Team.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -115,14 +116,15 @@ public class TeamCreationFormHandler : MonoBehaviour
 		}
 	}
 
-	public void CreateTeamHandler()
+	public async void CreateTeamHandler()
 	{
 		var bowlingAlleyTransform = _thirdPageTransform.Find("ChooseAlley");
 		var bowlingAlleyComponent = bowlingAlleyTransform.gameObject.GetComponentInChildren<TextMeshProUGUI>();
 		int.TryParse(bowlingAlleyComponent.text.Last().ToString(), out var alleyNum);
 
-		TeamInfo newTeam = new(_teamName,_teamSize,_maxScores,alleyNum, _playerNames);
-		GameManager.Instance.Teams.Add(newTeam);
+		Team newTeam = new(_teamName,_teamSize,_maxScores,alleyNum, _playerNames);
+		var savedTeam = await UnityClient.Instance.CreateNewTeamAsync(newTeam);
+		GameManager.Instance.Teams.Add(savedTeam);
 
 		_currentPage = 0;
 		UpdateNavigationButtons();

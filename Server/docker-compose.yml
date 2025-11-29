@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: BowlingDb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bowlingDb
+      PGDATA: /var/lib/postgresql/data/pgdata
+    restart: always
+    ports:
+     - "5433:5432"
+    volumes:
+     - ./pgdata:/var/lib/postgresql/data/pgdata
+    networks:
+       - net
+
+  src:
+    image: ${DOCKER_REGISTRY-}src
+    container_name: BowlingWebServer
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:5050
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=5050
+      - ConnectionStrings__Postgres=Server=postgres;Port=5432;Database=bowlingDb;Username=postgres;Password=postgres;
+    ports:
+      - "5050:5050"
+    depends_on:
+      - postgres
+    networks:
+       - net
+
+networks:
+  net:
+    driver: bridge
+
+volumes:
+  pgdata:
+    driver: local

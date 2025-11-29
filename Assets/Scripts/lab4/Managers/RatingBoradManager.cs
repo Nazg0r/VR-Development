@@ -8,7 +8,7 @@ public class RatingBoradManager : MonoBehaviour
 
 	private void Start()
 	{
-		UpdateRatingTable();
+		BowlingManager.Instance.OnTeamsLoaded.AddListener(UpdateRatingTable);
 		TeamCreationFormHandler.Instance.OnTeamDeleted.AddListener(UpdateRatingTable);
 		TeamCreationFormHandler.Instance.OnTeamCreated.AddListener(UpdateRatingTable);
 	}
@@ -38,12 +38,12 @@ public class RatingBoradManager : MonoBehaviour
 
 		foreach (var (alleyNum, team) in reservations)
 		{
-			CreateTextElement(_namesContainer.transform, team.TeamName, team.TeamName);
+			CreateTextElement(_namesContainer.transform, team.Name, team.Name);
 
 			var scoreObj = CreateTextElement(
 				_scoresContainer.transform,
-				team.TotalScores.ToString(),
-				$"{team.TeamName} scores"
+				team.TotalScore.ToString(),
+				$"{team.Name} scores"
 			);
 
 			team.OnScoreChanged.RemoveAllListeners();

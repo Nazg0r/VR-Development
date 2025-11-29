@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -15,68 +13,28 @@ public class QuizManager : MonoBehaviour
 	[SerializeField] private GameObject _resultButton;
 	[SerializeField] private GameObject _resultPage;
 
-	private int _totalPages;
 	private int _currentPage;
 
-	private List<PageConfig> _pagesConfig;
 	private readonly List<GameObject> _pages = new();
 
-	private void Awake()
-	{
-		_pagesConfig = new()
-		{
-			new()
-			{
-				Name = "Page1",
-				Question = "How many pins are used in a standard bowling game?",
-				Options = new List<string> { "12", "8", "10" },
-				RightOptionIndex = 2
-			},
-			new()
-			{
-				Name = "Page2",
-				Question = "What is it called when you knock down all pins with the first ball?",
-				Options = new List<string> { "Strike", "Spare", "Split" },
-				RightOptionIndex = 0
-			},
-			new()
-			{
-				Name = "Page3",
-				Question = "What do you call the lane surface oil pattern?",
-				Options = new List<string> { "Oil pattern", "Lane wave", "Track line" },
-				RightOptionIndex = 0
-			},
-			new()
-			{
-				Name = "Page4",
-				Question = "What is the maximum score you can get in a bowling game?",
-				Options = new List<string> { "200", "250", "300" },
-				RightOptionIndex = 2
-			},
-			new()
-			{
-				Name = "Page5",
-				Question = "What is the term for knocking down all remaining pins on the second throw?",
-				Options = new List<string> { "Spare", "Strike", "Hook" },
-				RightOptionIndex = 0
-			}
-		};
-	}
+	private Quiz _quiz;
 
-	private void Start()
+	private async void Awake()
 	{
-		foreach (var config in _pagesConfig)
+		_quiz = await UnityClient.Instance.GetQuizByNameAsync("BasketballQuiz");
+
+		foreach (var page in _quiz.Pages)
 		{
-			var page = CreateQuizPage(_canvas.transform, config);
-			_pages.Add(page);
+			var pageObj = CreateQuizPage(_canvas.transform, page);
+			_pages.Add(pageObj);
 		}
 
 		_pages[_currentPage].SetActive(true);
 	}
 
-	private GameObject CreateQuizPage(Transform parent, PageConfig conf)
+	private GameObject CreateQuizPage(Transform parent, QuizPage page)
 	{
-		var pageObj = new GameObject(conf.Name, typeof(RectTransform));
+		var pageObj = new GameObject(page.Name, typeof(RectTransform));
 		pageObj.transform.SetParent(parent, false);
 
 		var rect = pageObj.GetComponent<RectTransform>();
@@ -101,7 +59,7 @@ public class QuizManager : MonoBehaviour
 		var text = questionObj.AddComponent<TextMeshProUGUI>();
 		text.enableWordWrapping = true;
 		text.fontSize = 22;
-		text.text = conf.Question;
+		text.text = page.Question;
 
 		var optionsObj = new GameObject("Options", typeof(RectTransform));
 		optionsObj.transform.SetParent(pageObj.transform, false);
@@ -116,7 +74,7 @@ public class QuizManager : MonoBehaviour
 
 		for (int i = 0; i < 3; i++)
 		{
-			CreateOptionField(optionsObj.transform, conf.Options[i], $"option-{i}");
+			CreateOptionField(optionsObj.transform, page.Options[i], $"option-{i}");
 		}
 
 		pageObj.SetActive(false);
@@ -185,7 +143,7 @@ public class QuizManager : MonoBehaviour
 		var correctAnswers = CalculateResult();
 
 		var textResult = _resultPage.gameObject.GetComponentInChildren<TextMeshProUGUI>();
-		textResult.text = $"{correctAnswers} / {_pagesConfig.Count}";
+		textResult.text = $"{correctAnswers} / {_quiz.Pages.Count}";
 	}
 
 	public void TryAgainButtonPressedHandler()
@@ -216,14 +174,6 @@ public class QuizManager : MonoBehaviour
 
 		rect.localScale = Vector3.one;
 		rect.localRotation = Quaternion.identity;
-	}
-
-	struct PageConfig
-	{
-		public string Name;
-		public string Question;
-		public List<string> Options;
-		public int RightOptionIndex;
 	}
 
 	private List<int> GetSelectedOptionsIndexes()
@@ -258,12 +208,11 @@ public class QuizManager : MonoBehaviour
 		return indexes;
 	}
 
-
 	private int CalculateResult()
 	{
 		var selected = GetSelectedOptionsIndexes();
 
-		if (selected.Count != _pagesConfig.Count)
+		if (selected.Count != _quiz.Pages.Count)
 		{
 			Debug.LogError("Pages count mismatch!");
 			return -1;
@@ -271,9 +220,9 @@ public class QuizManager : MonoBehaviour
 
 		int correct = 0;
 
-		for (int i = 0; i < _pagesConfig.Count; i++)
+		for (int i = 0; i < _quiz.Pages.Count; i++)
 		{
-			if (selected[i] == _pagesConfig[i].RightOptionIndex)
+			if (selected[i] == _quiz.Pages[i].RightOptionIndex)
 				correct++;
 		}
 

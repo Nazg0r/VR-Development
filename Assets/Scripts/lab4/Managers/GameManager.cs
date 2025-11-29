@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,8 +5,8 @@ public class GameManager : MonoBehaviour
 {
 	public static GameManager Instance { get; private set; }
 
-	public List<TeamInfo> Teams;
-	private void Awake()
+	public List<Team> Teams;
+	private async void Awake()
 	{
 		if (Instance != null && Instance != this)
 		{
@@ -16,11 +15,6 @@ public class GameManager : MonoBehaviour
 		}
 		Instance = this;
 
-		Teams = SaveSystem.Load().Teams;
-	}
-
-	private void OnApplicationQuit()
-	{
-		SaveSystem.Save(new TeamSaveDate(Teams));
+		Teams = await UnityClient.Instance.LoadAllTeamsAsync();
 	}
 }

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 [System.Serializable]
 public class TeamSaveDate
 {
-	public List<TeamInfo> Teams;
+	public List<Team> Teams;
 
-	public TeamSaveDate(List<TeamInfo> teams)
+	public TeamSaveDate(List<Team> teams)
 	{
 		Teams = teams;
 	}
