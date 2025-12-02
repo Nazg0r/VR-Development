@@ -24,7 +24,7 @@ public class TeleportBallHandler : MonoBehaviour
 		    var ball = _balls[i];
 		    var pos = _initialCoords[i];
 
-		    var rb = ball.GetComponent<Rigidbody>();
+			var rb = ball.GetComponent<Rigidbody>();
 		    rb.velocity = Vector3.zero;
 		    rb.angularVelocity = Vector3.zero;
 

@@ -68,4 +68,12 @@ public class UnityClient : MonoBehaviour
 			Debug.LogError("[UpdateTeamScoresAsync] Error: server doesn`t work or score updating failed");
 	}
 
+	public async Task RemoveAllTeams()
+	{
+		var response = await client.DeleteAsync($"{ServerUrl}/teams");
+
+		if (!response.IsSuccessStatusCode)
+			Debug.LogError("[RemoveAllTeams] Error: server doesn`t work or teams removing failed");
+	}
+
 }

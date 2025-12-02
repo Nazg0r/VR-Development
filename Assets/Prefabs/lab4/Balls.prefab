@@ -369,7 +369,16 @@ PrefabInstance:
       addedObject: {fileID: 1364298560473924337}
     - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 606922509670731535}
+      addedObject: {fileID: 4399112440372345168}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7768781414971083469}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4842033625558741953}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8682758847416848630}
   m_SourcePrefab: {fileID: 100100000, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
 --- !u!4 &1922816816809439542 stripped
 Transform:
@@ -406,7 +415,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HintsController
   _hintPrefab: {fileID: 8616899751987855394}
   _verticalOffset: 0.2
---- !u!114 &606922509670731535
+--- !u!114 &4399112440372345168
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -415,16 +424,63 @@ MonoBehaviour:
   m_GameObject: {fileID: 5583826364936844817}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68db1ede266a1f64e9dab8a58ad97bab, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a591d221a634417e9827eb58e17de84, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.lab4.Bowling.BallManager
-  OnBallExitLane:
-    m_PersistentCalls:
-      m_Calls: []
-  ball: {fileID: 0}
-  Alley: {fileID: 0}
-  laneMinX: -0.5
-  laneMaxX: 0.5
+  m_EditorClassIdentifier: Fusion.Addons.Physics::Fusion.Addons.Physics.NetworkRigidbody3D
+  _stateAuthorityChangeErrorCorrectionDelta: 0
+  SyncScale: 0
+  SyncParent: 1
+  _interpolationTarget: {fileID: 0}
+  UsePreciseRotation: 0
+  UseRenderSleepThresholds: 1
+  RenderThresholds:
+    UseEnergy: 1
+    Position: 0.01
+    Rotation: 0.01
+    Scale: 0.01
+--- !u!114 &7768781414971083469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583826364936844817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 0
+  ObjectInterest: 1
+  Flags: 786432
+  NestedObjects: []
+  NetworkedBehaviours: []
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &4842033625558741953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583826364936844817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b72e9ba2c21430c818f53e1079c2a93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Fusion::Meta.XR.MultiplayerBlocks.Fusion.TransferOwnershipFusion
+--- !u!114 &8682758847416848630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583826364936844817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 413bd4e9cbbc96b46ac5a1d62a4105d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Shared::Meta.XR.MultiplayerBlocks.Shared.TransferOwnershipOnSelect
+  UseGravity: 1
 --- !u!135 &6487629422047640376 stripped
 SphereCollider:
   m_CorrespondingSourceObject: {fileID: 4806895555155146007, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
@@ -827,7 +883,16 @@ PrefabInstance:
       addedObject: {fileID: 5084448871405958086}
     - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4395999508983775876}
+      addedObject: {fileID: 4933136852418952095}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 13033950677755031}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7942552200782964542}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5393988476034656490}
   m_SourcePrefab: {fileID: 100100000, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
 --- !u!4 &4445628016807128139 stripped
 Transform:
@@ -864,7 +929,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HintsController
   _hintPrefab: {fileID: 3798286635797375552}
   _verticalOffset: 0.2
---- !u!114 &4395999508983775876
+--- !u!114 &4933136852418952095
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -873,16 +938,63 @@ MonoBehaviour:
   m_GameObject: {fileID: 7665268312972438380}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68db1ede266a1f64e9dab8a58ad97bab, type: 3}
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.lab4.Bowling.BallManager
-  OnBallExitLane:
-    m_PersistentCalls:
-      m_Calls: []
-  ball: {fileID: 0}
-  Alley: {fileID: 0}
-  laneMinX: -0.5
-  laneMaxX: 0.5
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 0
+  ObjectInterest: 1
+  Flags: 786432
+  NestedObjects: []
+  NetworkedBehaviours: []
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &13033950677755031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7665268312972438380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a591d221a634417e9827eb58e17de84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Addons.Physics::Fusion.Addons.Physics.NetworkRigidbody3D
+  _stateAuthorityChangeErrorCorrectionDelta: 0
+  SyncScale: 0
+  SyncParent: 1
+  _interpolationTarget: {fileID: 0}
+  UsePreciseRotation: 0
+  UseRenderSleepThresholds: 1
+  RenderThresholds:
+    UseEnergy: 1
+    Position: 0.01
+    Rotation: 0.01
+    Scale: 0.01
+--- !u!114 &7942552200782964542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7665268312972438380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 413bd4e9cbbc96b46ac5a1d62a4105d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Shared::Meta.XR.MultiplayerBlocks.Shared.TransferOwnershipOnSelect
+  UseGravity: 1
+--- !u!114 &5393988476034656490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7665268312972438380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b72e9ba2c21430c818f53e1079c2a93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Fusion::Meta.XR.MultiplayerBlocks.Fusion.TransferOwnershipFusion
 --- !u!135 &9013264176193693253 stripped
 SphereCollider:
   m_CorrespondingSourceObject: {fileID: 4806895555155146007, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
@@ -985,7 +1097,16 @@ PrefabInstance:
       addedObject: {fileID: 6599313633290640704}
     - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5156748746252410895}
+      addedObject: {fileID: 9054101732410861660}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5607978006738692829}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2430848623912706633}
+    - targetCorrespondingSourceObject: {fileID: 6179091394493020222, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4255576764026894697}
   m_SourcePrefab: {fileID: 100100000, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}
 --- !u!114 &547877569531782875 stripped
 MonoBehaviour:
@@ -1017,7 +1138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HintsController
   _hintPrefab: {fileID: 7169970901951447094}
   _verticalOffset: 0.2
---- !u!114 &5156748746252410895
+--- !u!114 &9054101732410861660
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1026,16 +1147,63 @@ MonoBehaviour:
   m_GameObject: {fileID: 810061762751303407}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68db1ede266a1f64e9dab8a58ad97bab, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a591d221a634417e9827eb58e17de84, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.lab4.Bowling.BallManager
-  OnBallExitLane:
-    m_PersistentCalls:
-      m_Calls: []
-  ball: {fileID: 0}
-  Alley: {fileID: 0}
-  laneMinX: -0.5
-  laneMaxX: 0.5
+  m_EditorClassIdentifier: Fusion.Addons.Physics::Fusion.Addons.Physics.NetworkRigidbody3D
+  _stateAuthorityChangeErrorCorrectionDelta: 0
+  SyncScale: 0
+  SyncParent: 1
+  _interpolationTarget: {fileID: 0}
+  UsePreciseRotation: 0
+  UseRenderSleepThresholds: 1
+  RenderThresholds:
+    UseEnergy: 1
+    Position: 0.01
+    Rotation: 0.01
+    Scale: 0.01
+--- !u!114 &5607978006738692829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810061762751303407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 0
+  ObjectInterest: 1
+  Flags: 786432
+  NestedObjects: []
+  NetworkedBehaviours: []
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &2430848623912706633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810061762751303407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 413bd4e9cbbc96b46ac5a1d62a4105d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Shared::Meta.XR.MultiplayerBlocks.Shared.TransferOwnershipOnSelect
+  UseGravity: 1
+--- !u!114 &4255576764026894697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810061762751303407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b72e9ba2c21430c818f53e1079c2a93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Meta.XR.MultiplayerBlocks.Fusion::Meta.XR.MultiplayerBlocks.Fusion.TransferOwnershipFusion
 --- !u!135 &2038131758132347846 stripped
 SphereCollider:
   m_CorrespondingSourceObject: {fileID: 4806895555155146007, guid: 3acad37d2f7f32146b8825f0e7869538, type: 3}

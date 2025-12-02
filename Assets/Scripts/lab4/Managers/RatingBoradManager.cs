@@ -3,14 +3,19 @@ using UnityEngine;
 
 public class RatingBoradManager : MonoBehaviour
 {
+	public static RatingBoradManager Instance { get; private set; }
+
 	[SerializeField] private GameObject _namesContainer;
 	[SerializeField] private GameObject _scoresContainer;
 
-	private void Start()
+	private void Awake()
 	{
-		BowlingManager.Instance.OnTeamsLoaded.AddListener(UpdateRatingTable);
-		TeamCreationFormHandler.Instance.OnTeamDeleted.AddListener(UpdateRatingTable);
-		TeamCreationFormHandler.Instance.OnTeamCreated.AddListener(UpdateRatingTable);
+		if (Instance != null && Instance != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+		Instance = this;
 	}
 
 	private GameObject CreateTextElement(Transform parent, string content, string objName)
@@ -31,7 +36,7 @@ public class RatingBoradManager : MonoBehaviour
 	}
 
 
-	private void UpdateRatingTable()
+	public void UpdateRatingTable()
 	{
 		ResetRatingTable();
 		var reservations = BowlingManager.Instance.AlleyReservation;

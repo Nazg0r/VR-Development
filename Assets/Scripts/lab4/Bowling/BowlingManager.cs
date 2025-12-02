@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class BowlingManager : MonoBehaviour
 {
@@ -10,7 +7,6 @@ public class BowlingManager : MonoBehaviour
 
 	public readonly Dictionary<int, Team> AlleyReservation = new();
 
-	public UnityEvent OnTeamsLoaded;
 
 	private void Awake()
 	{
@@ -23,21 +19,13 @@ public class BowlingManager : MonoBehaviour
 		Instance = this;
 	}
 
-	private async void Start()
+	public void TrackNewTeam(IEnumerable<Team> teams)
 	{
-		TeamCreationFormHandler.Instance.OnTeamCreated.AddListener(TrackNewTeam);
+		AlleyReservation.Clear();
 
-		await Task.Delay(2000);
-
-		foreach (var team in GameManager.Instance.Teams)
+		foreach (var team in teams)
+		{
 			AlleyReservation[team.AlleyNum] = team;
-
-		OnTeamsLoaded.Invoke();
-	}
-
-	private void TrackNewTeam()
-	{
-		var newTeam = GameManager.Instance.Teams.Last();
-		AlleyReservation[newTeam.AlleyNum] = newTeam;
+		}
 	}
 }

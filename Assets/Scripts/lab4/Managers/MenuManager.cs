@@ -3,9 +3,13 @@ using UnityEngine;
 
 public class MenuManager : MonoBehaviour
 {
+	public static MenuManager Instance { get; private set; }
+
+
 	[SerializeField] private GameObject _firstAlleySkittles;
 	[SerializeField] private GameObject _secondAlleySkittles;
 	[SerializeField] private GameObject _thirdAlleySkittles;
+	[SerializeField] private NetworkMenuController _networkController;
 
 	private readonly List<Vector3> _firstAlleyPinsPositions = new();
 	private readonly List<Vector3> _secondAlleyPinsPositions = new();
@@ -14,6 +18,13 @@ public class MenuManager : MonoBehaviour
 
 	private void Awake()
 	{
+		if (Instance != null && Instance != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+		Instance = this;
+
 		foreach (Transform pin in _firstAlleySkittles.transform)
 			_firstAlleyPinsPositions.Add(pin.localPosition);
 		foreach (Transform pin in _secondAlleySkittles.transform)
@@ -21,6 +32,19 @@ public class MenuManager : MonoBehaviour
 		foreach (Transform pin in _thirdAlleySkittles.transform)
 			_thirdAlleyPinsPositions.Add(pin.localPosition);
 	}
+
+	public void ResetFirstBowlingAlleyHandler() =>
+		_networkController.RPC_ResetFirstBowlingAlley();
+
+	public void ResetSecondBowlingAlleyHandler() =>
+		_networkController.RPC_ResetSecondBowlingAlley();
+
+	public void ResetThirdBowlingAlleyHandler() =>
+		_networkController.RPC_ResetThirdBowlingAlley();
+
+	public void ResetAllBowlingAlleyHandler() =>
+		_networkController.RPC_ResetAllBowlingAlley();
+
 
 	public void ResetFirstBowlingAlley() =>
 		ResetBowlingAlley(_firstAlleySkittles, _firstAlleyPinsPositions);
@@ -38,12 +62,8 @@ public class MenuManager : MonoBehaviour
 		ResetBowlingAlley(_thirdAlleySkittles, _thirdAlleyPinsPositions);
 	}
 
-	public void RemoveAllTeams()
-	{
-		GameManager.Instance.Teams.Clear();
-		BowlingManager.Instance.AlleyReservation.Clear();
-		TeamCreationFormHandler.Instance.OnTeamDeleted.Invoke();
-	}
+	public void RemoveAllTeams() =>
+		_networkController.RPC_RequestRemoveAllTeams();
 
 	private void ResetBowlingAlley(GameObject skittles, List<Vector3> pinInitPositions)
 	{

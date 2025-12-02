@@ -14,7 +14,10 @@ public class Team
 
 	public UnityEvent<int> OnScoreChanged = new();
 
-
+	public Team()
+	{
+		
+	}
 	public Team(string name, int size, int maxScores, int alleyNum, List<string> players, int totalScore = 0)
 	{
 		Name = name;
@@ -30,5 +33,18 @@ public class Team
 		TotalScore++;
 		OnScoreChanged.Invoke(TotalScore);
 		await UnityClient.Instance.UpdateTeamScoresAsync(Id, TotalScore);
+	}
+
+	public NetworkTeam ToNetworkTeam()
+	{
+		return new NetworkTeam
+		{
+			Name = Name,
+			Id = Id,
+			Size = Size,
+			MaxScores = MaxScores,
+			AlleyNum = AlleyNum,
+			TotalScore = TotalScore
+		};
 	}
 }

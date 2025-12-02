@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class QuizManager : MonoBehaviour
 {
+	public static QuizManager Instance;
+
 	[SerializeField] private Canvas _canvas;
 	[SerializeField] private GameObject _checkButton;
 
@@ -13,7 +15,10 @@ public class QuizManager : MonoBehaviour
 	[SerializeField] private GameObject _resultButton;
 	[SerializeField] private GameObject _resultPage;
 
+	[SerializeField] private NetworkQuizController _networkController;
+
 	private int _currentPage;
+	private bool _isUpdatingFromNetwork = false;
 
 	private readonly List<GameObject> _pages = new();
 
@@ -21,18 +26,27 @@ public class QuizManager : MonoBehaviour
 
 	private async void Awake()
 	{
-		_quiz = await UnityClient.Instance.GetQuizByNameAsync("BasketballQuiz");
-
-		foreach (var page in _quiz.Pages)
+		if (Instance != null && Instance != this)
 		{
-			var pageObj = CreateQuizPage(_canvas.transform, page);
+			Destroy(gameObject);
+			return;
+		}
+
+		Instance = this;
+
+		_quiz = await UnityClient.Instance.GetQuizByNameAsync("BowlingQuiz");
+
+		for (int i = 0; i < _quiz.Pages.Count; i++)
+		{
+			var page = _quiz.Pages[i];
+			var pageObj = CreateQuizPage(_canvas.transform, page, i);
 			_pages.Add(pageObj);
 		}
 
 		_pages[_currentPage].SetActive(true);
 	}
 
-	private GameObject CreateQuizPage(Transform parent, QuizPage page)
+	private GameObject CreateQuizPage(Transform parent, QuizPage page, int pageIndex)
 	{
 		var pageObj = new GameObject(page.Name, typeof(RectTransform));
 		pageObj.transform.SetParent(parent, false);
@@ -74,14 +88,14 @@ public class QuizManager : MonoBehaviour
 
 		for (int i = 0; i < 3; i++)
 		{
-			CreateOptionField(optionsObj.transform, page.Options[i], $"option-{i}");
+			CreateOptionField(optionsObj.transform, page.Options[i], $"option-{i}", pageIndex, i);
 		}
 
 		pageObj.SetActive(false);
 		return pageObj;
 	}
 
-	private void CreateOptionField(Transform parent, string options, string fieldName)
+	private void CreateOptionField(Transform parent, string options, string fieldName, int pageIndex, int optionIndex)
 	{
 		var fieldObj = new GameObject(fieldName, typeof(RectTransform));
 		fieldObj.transform.SetParent(parent, false);
@@ -105,6 +119,18 @@ public class QuizManager : MonoBehaviour
 		var checkmark = Instantiate(_checkButton, wrapper.transform, false);
 		checkmark.transform.localPosition = Vector3.zero;
 
+		var toggle = checkmark.GetComponent<Toggle>();
+		if (toggle != null)
+		{
+			toggle.onValueChanged.AddListener(isOn =>
+			{
+				if (_isUpdatingFromNetwork) return;
+
+				if (_networkController != null)
+					_networkController.SyncOptionSelect(pageIndex, optionIndex, isOn);
+			});
+		}
+
 		var questionObj = new GameObject("Option", typeof(RectTransform));
 		questionObj.transform.SetParent(fieldObj.transform, false);
 		var textRect = questionObj.GetComponent<RectTransform>();
@@ -117,7 +143,16 @@ public class QuizManager : MonoBehaviour
 		text.text = options;
 	}
 
+	public int GetPagesCount()  =>
+		_pages.Count;
+
 	public void NextButtonPressedHandler()
+	{
+		if (_networkController != null)
+			_networkController.SyncNextPage();
+	}
+
+	public void GoToNextPage()
 	{
 		_pages[_currentPage].SetActive(false);
 		_currentPage++;
@@ -127,6 +162,12 @@ public class QuizManager : MonoBehaviour
 
 	public void PrevButtonPressedHandler()
 	{
+		if (_networkController != null)
+			_networkController.SyncPrevPage();
+	}
+
+	public void GoToPrevPage()
+	{
 		_pages[_currentPage].SetActive(false);
 		_currentPage--;
 		_pages[_currentPage].SetActive(true);
@@ -134,6 +175,12 @@ public class QuizManager : MonoBehaviour
 	}
 
 	public void ResultButtonPressedHandler()
+	{
+		if (_networkController != null)
+			_networkController.SyncResultPage();
+	}
+
+	public void GoToResultPage()
 	{
 		_pages[_currentPage].SetActive(false);
 		_previousButton.SetActive(false);
@@ -147,6 +194,12 @@ public class QuizManager : MonoBehaviour
 	}
 
 	public void TryAgainButtonPressedHandler()
+	{
+		if (_networkController != null)
+			_networkController.SyncTryAgain();
+	}
+
+	public void TryAgain()
 	{
 		ResetSelections();
 		_resultPage.SetActive(false);
@@ -163,6 +216,50 @@ public class QuizManager : MonoBehaviour
 		_previousButton.SetActive(!isFirst);
 		_nextButton.SetActive(!isLast);
 		_resultButton.SetActive(isLast);
+	}
+
+	public void UpdateOptionSelection(int pageIndex, int optionIndex, bool isSelected)
+	{
+		if (pageIndex < 0 || pageIndex >= _pages.Count) return;
+
+		Transform optionsRoot = _pages[pageIndex].transform.Find("Options");
+		if (optionsRoot == null) return;
+
+		_isUpdatingFromNetwork = true;
+
+		int i = 0;
+		foreach (Transform option in optionsRoot)
+		{
+			var toggle = option.GetComponentInChildren<Toggle>();
+			if (toggle != null)
+			{
+				if (i == optionIndex)
+					toggle.isOn = isSelected;
+
+				else if (isSelected)
+					toggle.isOn = false;
+			}
+			i++;
+		}
+
+		_isUpdatingFromNetwork = false;
+	}
+
+	public void ResetSelections()
+	{
+		foreach (var page in _pages)
+		{
+			Transform optionsRoot = page.transform.Find("Options");
+			if (optionsRoot == null)
+				continue;
+
+			foreach (Transform option in optionsRoot)
+			{
+				var toggle = option.GetComponentInChildren<Toggle>();
+				toggle.isOn = false;
+
+			}
+		}
 	}
 
 	private void ResetRect(RectTransform rect)
@@ -227,23 +324,5 @@ public class QuizManager : MonoBehaviour
 		}
 
 		return correct;
-	}
-
-	private void ResetSelections()
-	{
-		foreach (var page in _pages)
-		{
-			Transform optionsRoot = page.transform.Find("Options");
-			if (optionsRoot == null)
-				continue;
-
-
-			foreach (Transform option in optionsRoot)
-			{
-				var toggle = option.GetComponentInChildren<Toggle>();
-				toggle.isOn = false;
-
-			}
-		}
 	}
 }

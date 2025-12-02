@@ -8,7 +8,7 @@ PlayerSettings:
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
-  defaultScreenOrientation: 4
+  defaultScreenOrientation: 3
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
@@ -142,7 +142,11 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: 2bdace72cc37cc44187a1d75b928cc67, type: 2}
+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 880554281508010613, guid: 370df2b4d9170934780a90f467ddf59e, type: 2}
+  - {fileID: -5988959673558416126, guid: fc93ce616fe528f4dbcf1b927267e069, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -520,10 +524,17 @@ PlayerSettings:
       m_Height: 720
       m_Kind: 1
       m_SubKind: 
-  m_BuildTargetBatching: []
+  m_BuildTargetBatching:
+  - m_BuildTarget: Android
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
   m_BuildTargetShaderSettings: []
-  m_BuildTargetGraphicsJobs: []
-  m_BuildTargetGraphicsJobMode: []
+  m_BuildTargetGraphicsJobs:
+  - m_BuildTarget: AndroidPlayer
+    m_GraphicsJobs: 1
+  m_BuildTargetGraphicsJobMode:
+  - m_BuildTarget: AndroidPlayer
+    m_GraphicsJobMode: 1
   m_BuildTargetGraphicsAPIs:
   - m_BuildTarget: iOSSupport
     m_APIs: 10000000
@@ -825,9 +836,24 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS
-    Standalone: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS
-    Windows Store Apps: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS
+    Android: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS;PHOTON_FUSION_PHYSICS_ADDON_DEFINED;FUSION_WEAVER;FUSION2;FUSION_2;FUSION_2_0;FUSION_2_0_8;FUSION_2_OR_NEWER;FUSION_2_0_OR_NEWER;FUSION_LOGLEVEL_INFO;FUSION_PHYSICS_ADDON_AVAILABLE;XRHANDS_SYNCHRONIZATION_ADDON_AVAILABLE;XRSHARED_CORE_ADDON_AVAILABLE;XRSHARED_ADDON_AVAILABLE;OCULUS_SDK_AVAILABLE;OCULUS_INTERACTION_SDK_AVAILABLE
+    EmbeddedLinux: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    GameCoreScarlett: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    GameCoreXboxOne: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    Kepler: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    LinuxHeadlessSimulation: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    Nintendo Switch: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    PS4: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    PS5: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    QNX: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    ReservedCFE: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    Standalone: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS;FUSION_LOGLEVEL_INFO;FUSION_WEAVER;FUSION2;FUSION_2;FUSION_2_0;FUSION_2_0_8;FUSION_2_OR_NEWER;FUSION_2_0_OR_NEWER;FUSION_PHYSICS_ADDON_AVAILABLE;PHOTON_FUSION_PHYSICS_ADDON_DEFINED;XRHANDS_SYNCHRONIZATION_ADDON_AVAILABLE;XRSHARED_CORE_ADDON_AVAILABLE;XRSHARED_ADDON_AVAILABLE;OCULUS_SDK_AVAILABLE;OCULUS_INTERACTION_SDK_AVAILABLE
+    VisionOS: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    WebGL: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    Windows Store Apps: USE_INPUT_SYSTEM_POSE_CONTROL;USE_STICK_CONTROL_THUMBSTICKS;PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    XboxOne: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    iPhone: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
+    tvOS: PHOTON_FUSION_PHYSICS_ADDON_DEFINED
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
@@ -838,7 +864,7 @@ PlayerSettings:
   managedStrippingLevel: {}
   incrementalIl2cppBuild: {}
   suppressCommonWarnings: 1
-  allowUnsafeCode: 0
+  allowUnsafeCode: 1
   useDeterministicCompilation: 1
   additionalIl2CppArgs: 
   scriptingRuntimeVersion: 1
